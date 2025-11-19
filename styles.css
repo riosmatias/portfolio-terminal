@@ -1,0 +1,123 @@
+:root { /* variables CSS para guardar colores reutilizables. */
+  --gray: #626963;
+  --background: #000000;
+  --header: #ffffff;
+  --textHeader: #070707;
+  --text: #ffffff;
+  --title: #b65fce;
+  --command: #11945b;
+  --error: #ff8383;
+  --hello: #fffb00e7;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  background-color: var(--gray);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  height: 100vh;
+}
+
+main {
+  height: 550px;
+  width: 550px;
+  max-width: 550px;
+}
+
+/*Es la pantalla negra donde sucede todo */
+.terminal {
+  background-color: var(--background);
+  color: var(--text);
+  padding: 20px;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  overflow: scroll; /*permite hacer scroll si el contenido crece*/
+  height: 100%;
+}
+
+.terminal div {
+  margin-top: 5px;
+}
+
+/*La parte que muestra el nombre de la ventana por así decirlo y los estilos obviamente */
+.header {
+  padding: 0 20px;
+  height: 25px;
+  margin: 0;
+  background-color: var(--header);
+  color: var(--textHeader);
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* PROMPT: línea 1 "user ~" arriba y abajo linea 2 "$ + input"  */
+.prompt {
+  display: flex; /*usamos flexbox*/
+  flex-direction: column; /*vertical*/
+  align-items: flex-start;
+  gap: 4px; /* espacio entre las dos líneas */
+}
+
+/* linea 2 con $ + input */
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap; /* evita que el $ baje de renglón */
+}
+
+input {
+  background-color: var(--background);
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'Space Mono', monospace;
+  border: none;
+}
+
+input:focus {
+  outline: none;
+}
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.title {
+  color: var(--title);
+  font-weight: 200;
+}
+
+.hello {
+  color: var(--hello);
+  font-weight: 200;
+}
+
+.error {
+  color: var(--error);
+  font-weight: 200;
+}
+
+.command {
+  color: var(--command);
+  font-weight: 200;
+}
+
+.indent {
+  margin-left: 5px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 750px) {
+  main {
+    width: 100%;
+  }
+}

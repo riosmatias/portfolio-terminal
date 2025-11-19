@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio terminal</title>
+  <script src="script.js" type="text/javascript" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <div class="header"> bash - Matias Rios Portfolio</div>
+
+    <div class="terminal" id="terminalWindow">
+      <!-- Aca se van agregando las líneas de texto (ejemplo, los resultados de los comandos anteriores). -->
+      <section id="terminal">
+        <div class="command">
+          Successful login - <span class="error" id="date"></span>
+        </div>
+        <div class="title">Mi Portfolio</div>
+        <span class="hello">Hola! Bienvenidos a mi portfolio, para ver la lista de comandos ingresá</span>
+        <span class="command">help</span>
+      </section>
+
+      <!-- PROMPT ACTIVO: Es la línea actual donde el usuario escribe -->
+      <div class="prompt">
+        <!-- línea 1: user ~ -->
+        <span class="title">user ~</span>
+
+        <!-- línea 2: $ + input en la misma fila -->
+        <div class="line">
+          <span class="command">$</span>
+          <input id="promtInput" autocomplete="off" spellcheck="false" />
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PLANTILLA PARA HISTORIAL (CLON) -->
+  <!-- Cuando el usuario presiona Enter, el programa duplica este bloque y lo agrega al historial (<section id="terminal"></section> -->
+  <div class="hidden" id="promptClone">
+    <!-- línea 1: user ~ -->
+    <div class="path">
+      <span class="title">user ~</span>
+    </div>
+
+    <!-- línea 2: $    -->
+    <div class="line">
+      <span class="command">$</span>
+      <span class="promtCloneInput"></span> <!-- muestra lo que el usuario escribió. -->
+    </div>
+
+    <!-- salida del comando -->
+    <div class="promtCloneContent"></div>   <!-- muestra el resultado (por ejemplo, la lista de comandos si escribió help) -->  
+  </div>
+
+  <!-- BLOQUE DE AYUDA COMPLETO -->
+  <div class="hidden" id="help"> <!--Estos bloques que tienen la clase HIDDEN están ocultos (display: none) y se muestran solo cuando el     usuario escribe el comando correspondiente. -->
+    <!-- Cada uno (#about, #skills, #projects, etc.) contiene el texto que se mostrará en la terminal. -->
+    <div class="sectionTitle">Podes ingresar cualquiera de estos comandos: </div>
+    <div class="indent">
+      <div>
+        <span class="command">about</span>:
+        <div class="indent">Sobre mi</div> 
+      </div>
+      <div>
+        <span class="command">social</span>:
+        <div class="indent">Listado de mis redes sociales</div> 
+      </div>
+      <div>
+        <span class="command">skills</span>:
+        <div class="indent">Las herramientas con las que trabajo</div> 
+      </div>
+      <div>
+        <span class="command">education</span>:
+        <div class="indent">Todo sobre mi formación</div> 
+      </div>
+      <div>
+        <span class="command">experience</span>:
+        <div class="indent">Donde trabajé hasta ahora</div> 
+      </div>
+      <div>
+        <span class="command">projects</span>:
+        <div class="indent">Un listado de mis proyectos</div> 
+      </div>
+      <div>
+        <span class="command">clear</span>:
+        <div class="indent">Borrar el historial de la terminal</div> 
+      </div>
+    </div>
+  </div>
+
+  <!-- PROYECTOS -->
+  <div class="hidden" id="projects">
+    <div class="sectionTitle">Proyectos: </div>
+    <div class="indent">
+      <span class="title">Proyecto Roadmap IT (en progreso)</span> -
+      <a href="https://github.com/riosmatias/Equipo-de-Desarrollo" target="_blank"><span class="command">Link a github</span></a>
+    </div>
+    <div class="indent">
+      <span class="title">Proyecto Postal (en progreso)</span> -
+      <a href="https://github.com/efragomeni/Postal" target="_blank"><span class="command">Link a github</span></a>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="hidden" id="skills">
+    <div class="sectionTitle">Skills: </div>
+    <div class="indent">
+      <div>
+        <span class="command">Programacion</span>:
+        <div class="indent">
+          <span class="title">Javascript</span>
+          <span class="title">CSS</span>
+          <span class="title">HTML</span>
+          <span class="title">C# .Net</span>
+          <span class="title">SQL</span>
+          <span class="title">Java</span>
+          <span class="title">Python</span>
+          <span class="title">C</span>
+          <span class="title">Assembler para mcu Freescale 68HC16 de 16 bits y QY4A de 8 bits con arquitectura Von Neumann</span>
+          <span class="title">Pascal</span>
+          <span class="title">GIT</span>
+        </div> 
+      </div>
+      <div>
+        <span class="command">Diseño</span>:
+        <div class="indent">
+          <span class="title">Figma</span>
+          <span class="title">Canva</span>
+        </div> 
+      </div>
+      <div>
+        <span class="command">Idiomas</span>:
+        <div class="indent">
+          <span class="title">Español</span>
+          <span class="title">Inglés (básico)</span>
+          <span class="title">Portugués (intermedio)</span>
+        </div> 
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="hidden" id="about">
+    <div class="sectionTitle">Sobre mi: </div>
+      <div class="indent">
+        Hola! mi nombre es <span class="command">Matias Rios</span>.
+        Desarrollador con conocimientos en C#, Java, SQL, HTML, CSS y JavaScript. Actualmente cursando la Tecnicatura Superior en Desarrollo de Software en el IFTS 16.
+      </div> 
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="hidden" id="experience">
+    <div class="sectionTitle">Experiencia: </div>
+    <div class="indent">
+      <span class="title">Technical Service - Bidcom SRL</span> - <span class="command">Julio 2025 - Hoy</span>
+      <div class="indent">
+        Reparación de productos propios y de marcas de terceros. Manejo de los sistemas de gestión de la compañía. Validación técnica de productos de proceso RMA/DOA/DAP.
+      </div> 
+    </div>
+    <div class="indent">
+      <span class="title">WordPress DEV - Freelance</span> - <span class="command">Agosto 2024 - Hoy</span>
+      <div class="indent">
+        Realicé un sitio web con WordPress de tipo one page para vender un producto, utilizando Elementor para un cliente. 
+      </div> 
+    </div>
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="hidden" id="social">
+    <div class="sectionTitle">Redes sociales: </div>
+    <div class="indent">
+      <span class="title">Github</span> <a href="https://github.com/riosmatias" target="_blank"><span class="command">https://github.com/riosmatias</span></a>
+    </div>
+    <div class="indent">
+      <span class="title">LinkedIn</span> <a href="https://www.linkedin.com/in/matiasgermanrios/" target="_blank"><span class="command">https://www.linkedin.com/in/matiasgermanrios/</span></a>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="education hidden" id="education">
+    <div class="sectionTitle">Formación: </div>
+    <div class="indent">
+      <span class="title">Tecnicatura Superior en Desarrollo de software - IFTS 16</span> <span class="command">En curso</span>
+      <div class="indent">
+        Estoy cursando el segundo cuatrimestre del segundo año, con todas las materias anteriores aprobadas con un promedio de 8,9 aproximadamente.
+      </div> 
+    </div>
+    <div class="indent">
+      <span class="title">Técnico en electrónica - Escuela Técnica Otto Krause</span> <span class="command">Finalizado 2017</span>
+      <div class="indent">
+        Durante esta etapa además de electrónica, tanto analógica como digital, aprendí a programar durante 4to, 5to y 6to año en lenguaje C y
+        Assembler. Haciendo aplicaciones de consola y el firmware de microcontroladores. En ese momento me enamoré de la programación.
+      </div> 
+    </div>
+  </div>
+</body>
+</html>
